@@ -1,19 +1,39 @@
-# TCC: Estudo Comparativo de CNNs para Classificação de Imagens de Células Sanguíneas
+# TCC — Estudo comparativo de CNNs para classificação de imagens de células sanguíneas
 
-## 📝 Descrição
-Este trabalho apresenta um estudo comparativo de três arquiteturas de Redes Neurais Convolucionais (CNNs) aplicadas à classificação de imagens de células sanguíneas quanto à presença de contaminação.
+Projeto acadêmico de classificação de imagens celulares. Os scripts de pré-processamento definem as classes `celula_viva`, `celula_morta` e `contaminada`.
 
-Foram comparados:
-- *CNN Própria* — arquitetura desenvolvida do zero
-- *VGG16* — modelo pré-treinado
-- *ResNet50* — modelo pré-treinado
+## Modelos presentes no código
 
-## 👥 Autores
-Alejandro Carvalho, Ângela Kretschmann, Giliard Gomes Martins, Gian Brustolin
+- **CNN própria:** definida em `codigos/treinamento.py`.
+- **VGG16:** definida em `vgg16.py`.
 
-## 🛠️ Tecnologias
-- Python 3.x
+O script `codigos/avaliacao.py` lista e avalia esses dois modelos. O código disponível neste repositório não inclui uma implementação de ResNet50.
+
+## Autoria
+
+Alejandro Carvalho, Ângela Kretschmann, Giliard Gomes Martins e Gian Brustolin.
+
+## Tecnologias
+
+- Python 3
 - TensorFlow / Keras
-- NumPy, Matplotlib, scikit-learn
+- NumPy
+- OpenCV
+- Matplotlib
+- scikit-learn
+- Seaborn
 
-## 📂 Estrutura
+## Dados e execução
+
+Os dados não estão incluídos no repositório. O pré-processamento espera imagens em `dados/imagens_originais/`, organizadas nas pastas `celula_viva`, `celula_morta` e `contaminada`. A partir da pasta `codigos`, os scripts usam essa pasta de dados para gerar os arquivos de treino e validação.
+
+As dependências estão listadas em [`requirements.txt`](./requirements.txt). Para preparar os dados e executar o fluxo da CNN própria:
+
+```bash
+cd codigos
+python preprocessamento.py
+python treinamento.py
+python avaliacao.py
+```
+
+O script `vgg16.py` usa uma estrutura de dados própria, com pastas `train` e `val` sob `../dados`, relativas à pasta de execução. Os dados de entrada não estão incluídos no repositório. Os gráficos versionados permanecem disponíveis nos arquivos do projeto; este README não atribui a eles métricas específicas.
